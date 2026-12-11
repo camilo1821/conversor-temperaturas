@@ -9,24 +9,34 @@ function agregarResultados(nuevasTemperaturas) {
     resultado.appendChild(li);
 }
 
-boton.addEventListener('click', () => {
-
-// Borrar resultados anteriores para evitar que se acumulen
-
+function calcularTemperatura() {
+    // Borrar resultados anteriores para evitar que se acumulen
     document.querySelectorAll('.resultado').forEach(li => li.remove());
 
-    const temperaturaIngresada = celsius.value;
-    const grados = Number(temperaturaIngresada)
+    const temperaturaIngresada = celsius.value.trim();
+    const grados = Number(temperaturaIngresada);
 
     if (temperaturaIngresada === "" || isNaN(grados)) {
         agregarResultados("Ingrese una Temperatura válida");
+        celsius.setAttribute('aria-invalid', 'true');
+        celsius.focus();
         return;
     }
 
+    celsius.removeAttribute('aria-invalid');
     const fahrenheit = grados * (9/5) + 32;
     const kelvin = grados + 273.15;
 
     agregarResultados(`Grados Fahrenheit: ${fahrenheit} °F`);
     agregarResultados(`Grados Kelvin: ${kelvin} K`);
+}
+
+boton.addEventListener('click', calcularTemperatura);
+
+celsius.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        calcularTemperatura();
+    }
 });
 

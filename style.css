@@ -1,7 +1,212 @@
+:root {
+    --warm-cream: #f4f0d1;
+    --warm-yellow: #e8e86a;
+    --ink: #20231f;
+    --paper: #fffdf4;
+    --orange: #d85f31;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
 body {
-    background-color: #E8E86A;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.62) 0 3.5rem, transparent 3.55rem),
+        linear-gradient(135deg, var(--warm-cream), var(--warm-yellow));
+    color: var(--ink);
+    font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+.fluid {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 4vw, 3rem);
 }
 
 #tarjeta {
-    margin-top: 100px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.calculator-card {
+    width: min(420px, 100%);
+    overflow: hidden;
+    border: 2px solid var(--ink) !important;
+    border-radius: 14px;
+    background: var(--paper);
+    box-shadow: 10px 10px 0 rgba(32, 35, 31, 0.14);
+}
+
+.calculator-title {
+    min-height: 58px;
+    display: grid;
+    place-items: center;
+    border-bottom: 2px solid var(--ink) !important;
+    padding: 0.75rem 1rem;
+    background: var(--ink) !important;
+    color: #fff;
+    font-size: clamp(1rem, 4vw, 1.25rem);
+    letter-spacing: 0.055em;
+}
+
+.calculator-card > .card-img-top {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 265px;
+    object-fit: cover;
+    object-position: center;
+    border-bottom: 1px solid rgba(32, 35, 31, 0.25);
+}
+
+#resultado {
+    width: 100%;
+}
+
+#resultado .list-group-item {
+    border: 0;
+    background: var(--paper);
+}
+
+#resultado .list-group-item:first-child {
+    padding: clamp(0.75rem, 3vw, 1.25rem);
+}
+
+#resultado .input-group {
+    width: 100%;
+    margin: 0 !important;
+}
+
+#celsius {
+    min-width: 0;
+    min-height: 44px;
+    border: 1.5px solid var(--ink);
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+    color: var(--ink);
+    background: #fff;
+    font-size: 1rem;
+}
+
+#celsius::placeholder {
+    color: #686a60;
+    opacity: 1;
+}
+
+#celsius:focus {
+    z-index: 3;
+    border-color: #155c85;
+    box-shadow: 0 0 0 3px rgba(21, 92, 133, 0.24);
+}
+
+#boton {
+    min-width: 112px;
+    min-height: 44px;
+    border: 1.5px solid var(--ink);
+    border-radius: 0 8px 8px 0;
+    background: var(--orange);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.035em;
+}
+
+#boton:hover {
+    background: #b94b23;
+    color: #fff;
+}
+
+#boton:active {
+    background: #9f3f1c;
+    transform: translateY(1px);
+}
+
+#boton:focus-visible {
+    z-index: 4;
+    outline: 3px solid #155c85;
+    outline-offset: 3px;
+}
+
+#resultado .resultado {
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    border-top: 1px solid rgba(32, 35, 31, 0.16) !important;
+    padding: 0.75rem 1rem;
+    background: #fffaf0;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .fluid {
+        align-items: start;
+        padding: clamp(0.75rem, 4vw, 1rem);
+    }
+
+    .calculator-card {
+        width: 100%;
+        box-shadow: 6px 6px 0 rgba(32, 35, 31, 0.12);
+    }
+
+    .calculator-card > .card-img-top {
+        max-height: none;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+    }
+
+    #resultado .input-group {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+    }
+
+    #celsius,
+    #boton {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    #celsius {
+        border: 1.5px solid var(--ink);
+    }
+
+    #boton {
+        border: 1.5px solid var(--ink);
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .calculator-card {
+        width: min(480px, 100%);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .calculator-card {
+        animation: settle-in 420ms ease-out both;
+    }
+
+    @keyframes settle-in {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 }
