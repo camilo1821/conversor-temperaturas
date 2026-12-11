@@ -32,13 +32,7 @@ No requiere instalación de dependencias.
 1. Descarga o clona este repositorio.
 2. Abre el archivo `index.html` en un navegador web.
 
-También puedes iniciar un servidor local desde la carpeta del proyecto:
-
-```powershell
-python -m http.server 8000
-```
-
-Luego abre `http://localhost:8000` en el navegador.
+La aplicación está hecha con HTML, CSS y JavaScript, por lo que no necesita Python ni otros servidores para ejecutarse.
 
 ## Uso
 
